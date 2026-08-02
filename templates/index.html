@@ -5,119 +5,121 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Image Processing Tool</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 
-<div class="container">
+    <div class="container">
 
-    <h1>Image Processing Tool</h1>
-    <p class="subtitle">
-        Upload an image, adjust the settings, and generate a processed result.
-    </p>
+        <h1>Image Processing Tool</h1>
+        <p class="subtitle">
+            Upload an image, adjust the settings, and generate a processed result.
+        </p>
 
-    <!-- ================= INPUT PANEL ================= -->
+        <!-- ================= INPUT PANEL ================= -->
 
-    <div class="panel">
+        <div class="panel">
 
-        <h2>Input</h2>
+            <h2>Input</h2>
 
-        <!-- Image Upload -->
-        <div class="form-group">
-            <label for="imageUpload">Select Image</label>
-            <input
-                type="file"
-                id="imageUpload"
-                accept="image/*">
+            <!-- Image Upload -->
+            <div class="form-group">
+                <label for="imageUpload">Select Image</label>
+                <input
+                    type="file"
+                    id="imageUpload"
+                    accept="image/*">
+            </div>
+
+            <img id="originalImage">
+            <hr>
+
+            <!-- Number Inputs -->
+            <h3>Parameters</h3>
+
+            <div class="form-group">
+                <label for="num_drills">Total number of drills</label>
+                <input
+                    type="number"
+                    id="num_drills"
+                    value="1000"
+                    min="0"
+                    max="1000000">
+            </div>
+
+            <div class="form-group">
+                <label for="num_colors">Number of colors</label>
+                <input
+                    type="number"
+                    id="num_colors"
+                    value="1"
+                    step="1">
+            </div>
+
+            <hr>
+
+            <!-- Toggle Buttons -->
+            <h3>Options</h3>
+
+            <div class="toggle-row">
+                <label>
+                    <input type="checkbox" id="rm_background" checked>
+                    Remove Background
+                </label>
+            </div>
+
+            <div class="toggle-row">
+                <label>
+                    <input type="checkbox" id="pixelated_background" checked>
+                    Pixelated background
+                </label>
+            </div>
+
+            <div class="toggle-row">
+                <label>
+                    <input type="checkbox" id="add_gridlines" checked>
+                    Add gridlines to final guide
+                </label>
+            </div>
+
+            <br>
+
+            <button id="runButton">
+                Generate
+            </button>
+
         </div>
 
-        <hr>
+        <!-- ================= RESULTS ================= -->
 
-        <!-- Number Inputs -->
-        <h3>Parameters</h3>
+        <div class="panel">
 
-        <div class="form-group">
-            <label for="num_drills">Total number of drills</label>
-            <input
-                type="number"
-                id="num_drills"
-                value="1000"
-                min="0"
-                max="1000000">
+            <h2>Results</h2>
+
+            <div class="result-image">
+
+                <!-- Backend will replace this -->
+                <img
+                    id="outputImage"
+                    src=""
+                    alt="Generated image will appear here">
+
+            </div>
+
+            <div class="result-text">
+
+                <h3>Instructions</h3>
+
+                <p id="instructions">
+                    Your generated instructions will appear here.
+                </p>
+
+            </div>
+
         </div>
-
-        <div class="form-group">
-            <label for="num_colors">Number of colors</label>
-            <input
-                type="number"
-                id="num_colors"
-                value="1"
-                step="1">
-        </div>
-
-        <hr>
-
-        <!-- Toggle Buttons -->
-        <h3>Options</h3>
-
-        <div class="toggle-row">
-            <label>
-                <input type="checkbox" id="add_background" checked>
-                Add Background
-            </label>
-        </div>
-
-        <div class="toggle-row">
-            <label>
-                <input type="checkbox" id="pixelated_background" checked>
-                Pixelated background
-            </label>
-        </div>
-
-        <div class="toggle-row">
-            <label>
-                <input type="checkbox" id="add_gridlines" checked>
-                Add gridlines to final guide
-            </label>
-        </div>
-
-        <br>
-
-        <button id="runButton">
-            Generate
-        </button>
 
     </div>
-
-    <!-- ================= RESULTS ================= -->
-
-    <div class="panel">
-
-        <h2>Results</h2>
-
-        <div class="result-image">
-
-            <!-- Backend will replace this -->
-            <img
-                id="outputImage"
-                src=""
-                alt="Generated image will appear here">
-
-        </div>
-
-        <div class="result-text">
-
-            <h3>Instructions</h3>
-
-            <p id="outputText">
-                Your generated instructions will appear here.
-            </p>
-
-        </div>
-
-    </div>
-
-</div>
-
+    
+    <script src="/static/script.js"></script>
 </body>
 </html>
