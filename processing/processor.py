@@ -252,8 +252,8 @@ def get_instructions(n_pixels_wide, n_pixels_tall, colors, color_inds):
     rows = []
     for i, color in enumerate(colors):
         num_drills = int(np.sum(color_inds == i))
-        rgb = tuple(int(x) for x in color)
-        hex_color = f"#{color[0]:02x}{color[1]:02x}{color[2]:02x}"
+        rgb = tuple(int(x) for x in color)[::-1]
+        hex_color = f"#{color[2]:02x}{color[1]:02x}{color[0]:02x}"
         rows.append([f"{i+1}", num_drills, rgb, hex_color])
     instr = {
         'instructions': [f"Total drills: {n_pixels_wide * n_pixels_tall} ({n_pixels_wide} columns x {n_pixels_tall} rows)", 
