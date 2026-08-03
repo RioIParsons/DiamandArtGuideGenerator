@@ -31,6 +31,7 @@ def get_guide(og_image, n_pixels_total, n_colors, remove_background = False, pix
     img = make_final_img(g_img, c_guide, n_pixels_wide, n_pixels_tall)
     
     instr = get_instructions(n_pixels_wide, n_pixels_tall, colors, color_inds)
+    
     return img, instr
 
 def make_guide_img(image, colors, n_pixels_wide, n_pixels_tall, label_colors, remove_background=True, add_grids=True):
@@ -244,21 +245,30 @@ def downsample_colors(image, n_colors):
     return downsampled_image, labels, new_colors, label_colors
 
 def get_instructions(n_pixels_wide, n_pixels_tall, colors, color_inds):
-    print("\nInstructions:")
-    print(f"Total drills: {n_pixels_wide * n_pixels_tall} ({n_pixels_wide} columns x {n_pixels_tall} rows)")
-    d_size = 3 # mm
-    print(f"Size to print: {d_size * n_pixels_wide} mm x {d_size * n_pixels_tall} mm")
-    print(f"Total colors: {len(colors)}")
-
-    # c_info = pd.DataFrame({
-    #     'Color Index': np.arange(1, len(colors)+1),
-    #     'number of drills': [np.sum(color_inds == i) for i in range(len(colors))],
-    #     'RGB': [tuple(color) for color in colors],
-    #     'Hex': [f"#{color[0]:02x}{color[1]:02x}{color[2]:02x}" for color in colors],
-        
-    # })
-    # print(c_info)
+    # print("\nInstructions:")
     
-    return None
+    d_size = 3 # mm
+
+    rows = []
+    for i, color in enumerate(colors):
+        num_drills = int(np.sum(color_inds == i))
+        rgb = tuple(int(x) for x in color)
+        hex_color = f"#{color[0]:02x}{color[1]:02x}{color[2]:02x}"
+        rows.append([f"{i+1}", num_drills, rgb, hex_color])
+    instr = {
+        'instructions': [f"Total drills: {n_pixels_wide * n_pixels_tall} ({n_pixels_wide} columns x {n_pixels_tall} rows)", 
+                 f"Size to print: {d_size * n_pixels_wide} mm x {d_size * n_pixels_tall} mm ({d_size * n_pixels_wide / 25.4:.2f} in x {d_size * n_pixels_tall / 25.4:.2f} in)",
+                 f"Total colors: {len(colors)}"],
+        'table': {
+            "headers": ['Color', 'Number of drills', 'RGB', 'Hex'],
+            "rows": rows
+        }
+    }
+
+    print(instr['instructions'])
+    print(instr['table']['headers'])
+    for row in instr['table']['rows']:
+        print(row)
+    return instr
 
 luminance = lambda color: 0.299 * color[0] + 0.587 * color[1] + 0.114 * color[2]

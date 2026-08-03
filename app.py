@@ -71,5 +71,6 @@ async def process(
 
     return JSONResponse({
         "image": base64.b64encode(buffer).decode("utf-8"),
-        "instructions": instructions
+        "instructions": instructions['instructions'],
+        "table": instructions['table']
     })

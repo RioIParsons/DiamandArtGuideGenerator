@@ -38,6 +38,8 @@ button.addEventListener("click", async () => {
     formData.append("pixelated_background", document.getElementById("pixelated_background").checked);
     formData.append("add_gridlines", document.getElementById("add_gridlines").checked);
     console.log("FormData prepared with image:", file.name);
+    
+    // Run main code
     const response = await fetch("/process", {
         method: "POST",
         body: formData
@@ -45,13 +47,67 @@ button.addEventListener("click", async () => {
 
     const result = await response.json();
 
+    // Display/process results
     processed.src = "data:image/png;base64," + result.image;
-    instructions.textContent = result.instructions;
+    const list = document.getElementById("instructionList");
 
-    console.log(result);
-    console.log(processed);
-    console.log(processed.src);
+    // Get the text instructions
+    list.innerHTML = "";
 
+    result.instructions.forEach(step => {
+
+        const p = document.createElement("p");
+        p.textContent = step;
+
+        list.appendChild(p);
+
+    });
+
+    //Get the table instructions
+    const table = document.getElementById("resultTable");
+
+    const thead = table.querySelector("thead");
+    const tbody = table.querySelector("tbody");
+
+
+    thead.innerHTML = "";
+    tbody.innerHTML = "";
+
+
+    // Header row
+
+    const headerRow = document.createElement("tr");
+
+    result.table.headers.forEach(header => {
+
+        const th = document.createElement("th");
+        th.textContent = header;
+
+        headerRow.appendChild(th);
+
+    });
+
+    thead.appendChild(headerRow);
+
+
+    // Data rows
+
+    result.table.rows.forEach(row => {
+
+        const tr = document.createElement("tr");
+
+        row.forEach(value => {
+
+            const td = document.createElement("td");
+            td.textContent = value;
+
+            tr.appendChild(td);
+
+        });
+
+        tbody.appendChild(tr);
+
+    });
 
 
 
